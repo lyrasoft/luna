@@ -38,7 +38,8 @@ $attrs['data-level'] = $level;
 ?>
 
 @if ($level === 1)
-    <?php $attrs['class'] .= ' nav-item'; ?>
+    <?php
+    $attrs['class'] .= ' nav-item'; ?>
     <li {!! HTMLElement::buildAttributes($attrs) !!}>
         @if ($hasChildren && ($click || !$link))
             <button type="button"
