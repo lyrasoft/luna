@@ -15,9 +15,9 @@
     },
     "dependencies": {
         "@asika32764/vue-animate": "^3.0",
-        "codemirror": "^5.0",
         "@lyrasoft/ts-toolkit": "^0.2.1",
-        "aos": "^2.3.4"
+        "aos": "^2.3.4",
+        "codemirror": "^5.0"
     },
     "devDependencies": {
         "@types/alpinejs": "^3",
