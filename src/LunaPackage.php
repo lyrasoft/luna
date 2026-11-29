@@ -31,7 +31,9 @@ use Lyrasoft\Luna\Services\UserSwitchService;
 use Lyrasoft\Luna\User\ActivationService;
 use Lyrasoft\Luna\User\Password;
 use Lyrasoft\Luna\User\PasswordInterface;
+use Lyrasoft\Luna\Auth\LunaUserAuthAdapter;
 use Lyrasoft\Luna\User\UserService;
+use Windwalker\Core\Auth\UserAuthAdapterInterface;
 use Lyrasoft\Luna\Widget\WidgetService;
 use Windwalker\Authorization\Authorization;
 use Windwalker\Core\Application\AppClient;
@@ -210,6 +212,8 @@ class LunaPackage extends AbstractPackage implements ServiceProviderInterface, R
                 $container->get(AppContextInterface::class)
             )
         );
+        $container->prepareSharedObject(LunaUserAuthAdapter::class)
+            ->alias(UserAuthAdapterInterface::class, LunaUserAuthAdapter::class);
         $container->prepareSharedObject(UserSwitchService::class);
         $container->prepareSharedObject(RememberMeService::class);
         $container->prepareSharedObject(AccessService::class);

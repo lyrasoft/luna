@@ -59,6 +59,7 @@ class EditForm
     {
         $form->add('introtext', NuxtEditorField::class)
             ->label($this->trans('luna.article.field.introtext'))
+            ->aiComplete(true)
             ->editorOptions(
                 new NuxtFieldOptions(
                     captionFigure: true
@@ -68,6 +69,7 @@ class EditForm
         $form->add('fulltext', NuxtEditorField::class)
             ->label($this->trans('luna.article.field.fulltext'))
             ->rows(7)
+            ->aiComplete(true)
             ->editorOptions(
                 new NuxtFieldOptions(
                     captionFigure: true
