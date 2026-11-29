@@ -1,0 +1,51 @@
+name: UnitTest
+
+on:
+    push:
+    pull_request:
+
+jobs:
+    sqlite:
+        name: SQLite (PHP ${{ matrix.php-versions }})
+        runs-on: ubuntu-latest
+        continue-on-error: ${{ matrix.allow_failure || false }}
+        strategy:
+            fail-fast: false
+            matrix:
+                php-versions: [ '8.4', '8.5', '8.6' ]
+                include:
+                    - php-versions: '8.6'
+                      allow_failure: true
+        env:
+            WINDWALKER_TEST_DB_DSN: 'pdo_sqlite:dbname=tmp/test.db;prefix=luna_'
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v6
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php-versions }}
+                  coverage: none
+                  tools: composer
+                  extensions: mbstring, intl, json, pdo, pdo_sqlite
+
+            - name: Get Composer cache directory
+              id: composer-cache
+              run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+            - name: Setup cache
+              uses: actions/cache@v6
+              with:
+                  path: ${{ steps.composer-cache.outputs.dir }}
+                  key: ${{ runner.os }}-php${{ matrix.php-versions }}-composer-${{ hashFiles('**/composer.json') }}
+                  restore-keys: ${{ runner.os }}-php${{ matrix.php-versions }}-composer-
+
+            - name: Install dependencies
+              run: composer update --prefer-dist --no-progress --ignore-platform-req=php
+
+            - name: Prepare SQLite directory
+              run: mkdir -p tmp
+
+            - name: Run tests
+              run: vendor/bin/phpunit -c phpunit.ci.xml

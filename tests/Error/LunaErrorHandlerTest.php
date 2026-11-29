@@ -15,22 +15,32 @@ use Windwalker\Core\Language\LangService;
 use Windwalker\Core\Provider\RouterProvider;
 use Windwalker\Core\Router\Router;
 use Windwalker\Core\Testing\AbstractTestApp;
+use Windwalker\Core\Testing\Database\TestDatabaseFixtures;
+use Windwalker\Core\Testing\Traits\DatabaseTestTrait;
 use Windwalker\DI\Container;
 
 #[CoversClass(LunaErrorHandler::class)]
 class LunaErrorHandlerTest extends TestCase
 {
-    private Container $container;
+    use DatabaseTestTrait;
+
+    private Container $handlerContainer;
+
+    protected static function prepareTablesBeforeClass(): void
+    {
+        // The error page reads site config from the `configs` table.
+        TestDatabaseFixtures::migrate();
+    }
 
     protected function setUp(): void
     {
-        $this->container = new Container();
+        $this->handlerContainer = new Container();
     }
 
     #[Test]
     public function defaultRouteIsFrontHome(): void
     {
-        $handler = new LunaErrorHandler($this->container);
+        $handler = new LunaErrorHandler($this->handlerContainer);
 
         self::assertSame('front::home', $handler->getRoute());
         self::assertSame('front::home', $handler->getRouteName());
@@ -39,7 +49,7 @@ class LunaErrorHandlerTest extends TestCase
     #[Test]
     public function setRouteReturnsSelfAndUpdatesRoute(): void
     {
-        $handler = new LunaErrorHandler($this->container);
+        $handler = new LunaErrorHandler($this->handlerContainer);
 
         $result = $handler->setRoute('admin::home');
 
@@ -52,7 +62,7 @@ class LunaErrorHandlerTest extends TestCase
     public function getRouteNameResolvesClosureRouteThroughContainer(): void
     {
         $handler = new LunaErrorHandler(
-            $this->container,
+            $this->handlerContainer,
             fn(): string => 'front::error-page',
         );
 
@@ -65,7 +75,7 @@ class LunaErrorHandlerTest extends TestCase
         $received = null;
 
         $handler = new LunaErrorHandler(
-            $this->container,
+            $this->handlerContainer,
             function (LunaErrorHandler $h) use (&$received): string {
                 $received = $h;
 
