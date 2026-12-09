@@ -34,7 +34,6 @@ $attributes = $attributes->exceptProps(
         'itemClass',
     ]
 );
-$attributes = $attributes->class('dropdown');
 
 $buttonClass ??= 'nav-link';
 $itemClass ??= '';
@@ -42,23 +41,20 @@ $itemClass ??= '';
 
 @if ($localeService->isStageEnabled())
     <div {!! $attributes !!}>
-        <a href="#" class="{{ $buttonClass }} dropdown-toggle"
-            data-bs-toggle="dropdown"
-            data-toggle="dropdown"
+        <a href="#" class="{{ $buttonClass }}"
+            data-bs-toggle="menu"
         >
             <span class="fa fa-earth-asia"></span>
             {{ $localeService->getCurrentLanguage()->titleNative }}
         </a>
 
-        <ul class="dropdown-menu">
+        <div class="menu">
             @foreach ($localeService->getAvailableLanguages() as $lang)
-                <li class="{{ $itemClass }}">
-                    <a class="dropdown-item"
-                        href="{{ $nav->to('locale_switch')->var('alias', $lang->alias)->withReturn() }}">
-                        {{ $lang->titleNative }}
-                    </a>
-                </li>
+                <a class="menu-item {{ $itemClass }}"
+                    href="{{ $nav->to('locale_switch')->var('alias', $lang->alias)->withReturn() }}">
+                    {{ $lang->titleNative }}
+                </a>
             @endforeach
-        </ul>
+        </div>
     </div>
 @endif

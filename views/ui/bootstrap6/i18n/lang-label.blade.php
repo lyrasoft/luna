@@ -53,7 +53,6 @@ $lang = $app->service(LangService::class);
     @else
         <span class="" title="{{ $field === 'code' ? $langItem->title : $langItem->code }}"
             data-bs-toggle="tooltip"
-            data-toggle="tooltip"
         >
             <span class="{{ $localeService->getFlagIconClass((string) $langItem->image) }}"></span>
             {{ $langItem->$field }}

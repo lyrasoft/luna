@@ -57,7 +57,7 @@ $props = $attributes->props(
     'routeName'
 );
 
-$attributes = $attributes->class('c-lang-dropdown dropdown');
+$attributes = $attributes->class('c-lang-dropdown');
 
 $jsOptions = [
     'id' => $id,
@@ -73,18 +73,17 @@ $currentLang = $item?->$langField ?: '*';
 ?>
 
 <div {!! $attributes !!} x-data="LangDropdown(@json($jsOptions))">
-    <button type="button" class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center w-100"
+    <button type="button" class="btn-subtle theme-secondary btn-sm d-flex align-items-center w-100"
         x-on:click="buttonClicked"
-        data-bs-toggle="dropdown"
+        data-bs-toggle="menu"
     >
-        <span class="ml-auto me-auto">
+        <span class="ms-auto me-auto">
             @if ($currentLang === '*')
                 <span class="fa fa-earth-americas"></span>
                 @lang('luna.language.all')
             @else
                 <span class="" title="{{ $labelField === 'code' ? $language?->title : $language?->code }}"
                     data-bs-toggle="tooltip"
-                    data-toggle="tooltip"
                 >
                 <span class="{{ $localeService->getFlagIconClass($language?->image ?? '') }}"></span>
                     {{ $language?->$labelField }}
@@ -93,10 +92,10 @@ $currentLang = $item?->$langField ?: '*';
         </span>
     </button>
 
-    <div class="dropdown-menu">
+    <div class="menu">
         <template x-if="loaded && items.length > 0">
             <template x-for="item of items">
-                <a class="dropdown-item"
+                <a class="menu-item"
                     :href="item.lang.editLink">
                     <span :class="item.lang.flagClass"></span>
                     <span x-text="item.lang.{{ $labelField }}"></span>

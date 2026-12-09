@@ -77,7 +77,7 @@ $languageField->setValue($value, '*');
             <div class="flex-grow-1">
                 <h4>
                     {{ $currentLang?->title }}
-                    <span class="badge bg-secondary">
+                    <span class="badge theme-secondary">
                     {{ $currentLang?->code }}
                     </span>
                 </h4>
@@ -88,8 +88,8 @@ $languageField->setValue($value, '*');
             </div>
             <div>
                 @if ($currentId)
-                    <button type="button" class="btn btn-primary"
-                        data-bs-toggle="modal"
+                    <button type="button" class="btn-solid theme-primary"
+                        data-bs-toggle="dialog"
                         data-bs-target="#{{ $modalId }}"
                     >
                         @lang('luna.field.locale.switch.button.select')
@@ -129,22 +129,16 @@ $jsOptions = [
     'triggerInputName' => $field->get('trigger_input_name') ?? 'lang_assoc'
 ];
 ?>
-<div class="modal fade " id="{{ $modalId }}" tabindex="-1" role="dialog" aria-labelledby="locale-switch-modal-label"
-    aria-hidden="true"
+<dialog class="dialog dialog-lg" id="{{ $modalId }}" aria-labelledby="locale-switch-modal-label"
     uni-locale-switch-modal='@json($jsOptions)'
 >
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="locale-switch-modal-label">
+    <div class="dialog-header">
+        <h4 class="dialog-title" id="locale-switch-modal-label">
 
-                </h4>
-                <button type="button" class="close btn-close" data-bs-dismiss="modal" data-dismiss="modal"
-                    aria-label="Close">
-                    <span aria-hidden="true" class="visually-hidden">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body list-group list-group-flush p-0">
+        </h4>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body list-group list-group-flush p-0">
                 @foreach ($languages as $language)
                     <?php
                     $item = $field->getItemByLandCode($language->code);
@@ -153,18 +147,18 @@ $titleField = $field->getTitleField();
 $active = (string) $item?->$idName === (string) $currentId;
 ?>
                     <div
-                        class="list-group-item d-flex align-items-center gap-2 {{ $active ? 'active' : '' }} {{ $item ? '' : 'bg-light' }}">
+                        class="list-group-item d-flex align-items-center gap-2 {{ $active ? 'active' : '' }} {{ $item ? '' : 'bg-subtle' }}">
                         <div class="flex-grow-1">
                             <div class="small {{ $active ? '' : 'fg-secondary' }} mb-2">
                                 <span class="{{ $localeService->getFlagIconClass($language->image) }}"></span>
                                 <strong>{{ $language->title }}</strong>
                                 - {{ $language->titleNative }}
                                 <span
-                                    class="badge {{ $active ? 'bg-light text-primary' : '' }} {{ $item ? 'bg-success' : 'bg-secondary' }}">
+                                    class="badge {{ $active ? 'theme-contrast' : ($item ? 'theme-success' : 'theme-secondary') }}">
                                     {{ $language->code }}
                                 </span>
                                 @if ($defaultLang === $language->code)
-                                    <span class="badge {{ $active ? 'bg-light text-primary' : 'bg-dark' }}">
+                                    <span class="badge {{ $active ? 'theme-contrast' : 'theme-inverse' }}">
                                         @lang('luna.field.locale.switch.default')
                                     </span>
                                 @endif
@@ -184,20 +178,20 @@ $active = (string) $item?->$idName === (string) $currentId;
 
                             @elseif ($item)
                                 <button type="button"
-                                    class="btn btn-outline-primary stretched-link"
+                                    class="btn-outline theme-primary stretched-link"
                                     data-task="switch_lang"
                                     data-target-id="{{ $item->$idName }}"
                                 >
                                     @lang('luna.field.locale.switch.button.switch')
                                 </button>
                             @else
-                                <div class="dropdown">
-                                    <button type="button" class="btn btn-light dropdown-toggle"
-                                        data-bs-toggle="dropdown">
+                                <div>
+                                    <button type="button" class="btn-subtle theme-secondary"
+                                        data-bs-toggle="menu" data-bs-placement="bottom-end">
                                         @lang('luna.field.locale.switch.button.create')
                                     </button>
-                                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-right">
-                                        <button class="dropdown-item"
+                                    <div class="menu">
+                                        <button class="menu-item"
                                             data-task="create_lang_version"
                                             data-lang="{{ $language->code }}"
                                             data-copy="current"
@@ -205,7 +199,7 @@ $active = (string) $item?->$idName === (string) $currentId;
                                             @lang('luna.field.locale.switch.button.copy.current')
                                         </button>
                                         @if ($defaultItem || $defaultItem?->$idName !== $item?->$idName)
-                                            <button class="dropdown-item"
+                                            <button class="menu-item"
                                                 data-task="create_lang_version"
                                                 data-lang="{{ $language->code }}"
                                                 data-copy="default">
@@ -213,7 +207,7 @@ $active = (string) $item?->$idName === (string) $currentId;
                                             </button>
                                         @endif
                                         @if ($field->isAllowCreateEmpty())
-                                            <button class="dropdown-item"
+                                            <button class="menu-item"
                                                 data-task="create_lang_version"
                                                 data-lang="{{ $language->code }}"
                                                 data-copy="no">
@@ -226,8 +220,6 @@ $active = (string) $item?->$idName === (string) $currentId;
                         </div>
                     </div>
                 @endforeach
-            </div>
-        </div>
     </div>
-</div>
+</dialog>
 @endTeleport

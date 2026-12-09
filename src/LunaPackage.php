@@ -149,14 +149,15 @@ class LunaPackage extends AbstractPackage implements ServiceProviderInterface, R
 
         // View
         $container->extend(RendererService::class, function (RendererService $rendererService) {
+            $theme = env('LUNA_UI_THEME') ?: env('UNICORN_UI_THEME') ?: 'bootstrap5';
             $rendererService->addPath(static::path('views'), PriorityQueue::BELOW_NORMAL);
             $rendererService->addPath(
-                static::path('views/menu/bootstrap5'),
+                static::path('views/menu/' . $theme),
                 PriorityQueue::BELOW_NORMAL,
                 '@menu'
             );
             $rendererService->addPath(
-                static::path('views/ui/bootstrap5'),
+                static::path('views/ui/' . $theme),
                 PriorityQueue::BELOW_NORMAL,
                 '@theme'
             );

@@ -111,6 +111,19 @@ export default defineConfig(({ mode }) => {
         // rollupTypes: true
       }),
       {
+        // Bundled third-party CSS keeps a sourceMappingURL to a map that is not shipped
+        // A workaround before this issue is fixed: https://github.com/asika32764/spectrum-vanilla/issues/6
+        name: 'strip-css-sourcemap-comment',
+        enforce: 'post',
+        generateBundle(_options, bundle) {
+          for (const file of Object.values(bundle)) {
+            if (file.type === 'asset' && file.fileName.endsWith('.css') && typeof file.source === 'string') {
+              file.source = file.source.replace(/\/\*#\s*sourceMappingURL=.*?\*\//g, '');
+            }
+          }
+        }
+      },
+      {
         name: 'clear-files',
         generateBundle() {
           rimraf.sync('./dist/**/*.js', { glob: true });
