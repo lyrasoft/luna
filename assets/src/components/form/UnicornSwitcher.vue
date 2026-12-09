@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { uid } from '@windwalker-io/unicorn-next';
 import { ref } from 'vue';
 
 const props = withDefaults(
@@ -26,7 +27,7 @@ function getDashedName(name: string) {
 }
 
 const emit = defineEmits<{
-  click: (event: MouseEvent) => void;
+  click: [event: MouseEvent];
 }>();
 
 const idName = ref(props.id || '');
@@ -38,7 +39,7 @@ if (!idName.value) {
   if (props.name) {
     idName.value = 'input-' + getDashedName(props.name);
   } else {
-    idName.value = 'input-switch-' + u.uid();
+    idName.value = 'input-switch-' + uid();
   }
 }
 

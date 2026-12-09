@@ -1,9 +1,10 @@
 import { AnimationOptions, BackgroundOptions, BorderOptions, BoxShadowOptions, RwdOptions } from './shared';
 import { Addon } from './addon';
+import { Row } from './row';
 export interface Column {
     id: string;
     disabled: boolean;
-    addons: Addon[];
+    addons: (Addon | Row)[];
     options: {
         html_class: string;
         html_css: string;

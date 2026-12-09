@@ -8,7 +8,7 @@
 import { defaultsDeep } from 'lodash-es';
 import { onMounted, reactive, watch } from 'vue';
 
-export default function lunaAddonMixin(props, { emit }, state) {
+export default function lunaAddonMixin(props: any, { emit }: { emit: any }, state: any) {
   state.options = state.options || {};
   state.options = defaultsDeep(props.modelValue || {}, state.options);
   state = reactive(state);
@@ -33,4 +33,4 @@ lunaAddonMixin.props = {
 };
 
 
-window.lunaAddonMixin = lunaAddonMixin;
+(window as any).lunaAddonMixin = lunaAddonMixin;

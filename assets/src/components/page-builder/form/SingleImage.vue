@@ -19,7 +19,7 @@ const props = withDefaults(
     ]
   });
 
-const url = defineModel({
+const url = defineModel<string>({
   required: false,
   default: ''
 });

@@ -7214,7 +7214,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
               ], -1)),
               _cache[36] || (_cache[36] = createTextVNode()),
               createElementVNode("div", {
-                class: normalizeClass(["dropdown-menu dropdown-menu-right dropdown-menu-end px-3", $setup.widthMenuOpen])
+                class: normalizeClass(["dropdown-menu dropdown-menu-right dropdown-menu-end px-3", { show: $setup.widthMenuOpen }])
               }, [
                 createElementVNode("div", _hoisted_8$4, [
                   createElementVNode("label", {
@@ -7639,14 +7639,14 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
             }, null, 2)
           ])
         ]),
-        _cache[13] || (_cache[13] = createTextVNode()),
+        _cache[14] || (_cache[14] = createTextVNode()),
         createElementVNode("div", {
           is: $props.child ? "strong" : "h5"
         }, toDisplayString($setup.options.label === "" ? "ROW" : $setup.options.label), 9, _hoisted_6$3),
-        _cache[14] || (_cache[14] = createTextVNode()),
+        _cache[15] || (_cache[15] = createTextVNode()),
         _ctx.$debug ? (openBlock(), createElementBlock("small", _hoisted_7$3, toDisplayString($setup.content.id), 1)) : createCommentVNode("", true)
       ]),
-      _cache[35] || (_cache[35] = createTextVNode()),
+      _cache[36] || (_cache[36] = createTextVNode()),
       createElementVNode("div", _hoisted_8$3, [
         !$setup.content.disabled ? (openBlock(), createElementBlock("button", {
           key: 0,
@@ -7654,24 +7654,24 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
           class: "btn btn-sm btn-primary",
           onClick: _cache[0] || (_cache[0] = ($event) => $setup.addNewColumn())
         }, [
-          _cache[15] || (_cache[15] = createElementVNode("span", { class: "fa fa-plus" }, null, -1)),
-          _cache[16] || (_cache[16] = createTextVNode()),
+          _cache[16] || (_cache[16] = createElementVNode("span", { class: "fa fa-plus" }, null, -1)),
+          _cache[17] || (_cache[17] = createTextVNode()),
           !$props.child ? (openBlock(), createElementBlock("span", _hoisted_9$3, "\n            New Column\n          ")) : createCommentVNode("", true)
         ])) : createCommentVNode("", true),
-        _cache[33] || (_cache[33] = createTextVNode()),
+        _cache[34] || (_cache[34] = createTextVNode()),
         !$setup.content.disabled ? (openBlock(), createElementBlock("button", {
           key: 1,
           type: "button",
           class: "btn btn-sm btn-outline-primary",
           onClick: $setup.edit
         }, [
-          _cache[17] || (_cache[17] = createElementVNode("span", { class: "fa fa-edit" }, null, -1)),
-          _cache[18] || (_cache[18] = createTextVNode()),
+          _cache[18] || (_cache[18] = createElementVNode("span", { class: "fa fa-edit" }, null, -1)),
+          _cache[19] || (_cache[19] = createTextVNode()),
           !$props.child ? (openBlock(), createElementBlock("span", _hoisted_10$3, "\n            Edit\n          ")) : createCommentVNode("", true)
         ])) : createCommentVNode("", true),
-        _cache[34] || (_cache[34] = createTextVNode()),
+        _cache[35] || (_cache[35] = createTextVNode()),
         createElementVNode("div", _hoisted_11$3, [
-          _cache[31] || (_cache[31] = createElementVNode("button", {
+          _cache[32] || (_cache[32] = createElementVNode("button", {
             href: "#",
             class: "btn btn-sm btn-outline-primary",
             "data-toggle": "dropdown",
@@ -7679,7 +7679,7 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
           }, [
             createElementVNode("span", { class: "fa fa-cog" })
           ], -1)),
-          _cache[32] || (_cache[32] = createTextVNode()),
+          _cache[33] || (_cache[33] = createTextVNode()),
           createElementVNode("div", _hoisted_12$3, [
             createElementVNode("a", {
               class: "dropdown-item",
@@ -7691,61 +7691,61 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
               }, null, 2),
               createTextVNode(" " + toDisplayString($setup.content.disabled ? "Enabled" : "Disabled"), 1)
             ]),
-            _cache[25] || (_cache[25] = createTextVNode()),
+            _cache[26] || (_cache[26] = createTextVNode()),
             !$setup.content.disabled ? (openBlock(), createElementBlock("a", {
               key: 0,
               class: "dropdown-item",
               href: "#",
               onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $setup.duplicate(), ["prevent"]))
-            }, [..._cache[19] || (_cache[19] = [
+            }, [..._cache[20] || (_cache[20] = [
               createElementVNode("span", { class: "fa fa-fw fa-clone" }, null, -1),
               createTextVNode("\n                    Duplicate\n                ", -1)
             ])])) : createCommentVNode("", true),
-            _cache[26] || (_cache[26] = createTextVNode()),
+            _cache[27] || (_cache[27] = createTextVNode()),
             !$setup.content.disabled ? (openBlock(), createElementBlock("a", {
               key: 1,
               class: "dropdown-item",
               href: "#",
               onClick: withModifiers($setup.copy, ["prevent"])
-            }, [..._cache[20] || (_cache[20] = [
+            }, [..._cache[21] || (_cache[21] = [
               createElementVNode("span", { class: "fa fa-fw fa-copy" }, null, -1),
               createTextVNode("\n                    Copy\n                ", -1)
             ])])) : createCommentVNode("", true),
-            _cache[27] || (_cache[27] = createTextVNode()),
+            _cache[28] || (_cache[28] = createTextVNode()),
             !$setup.content.disabled ? (openBlock(), createElementBlock("a", {
               key: 2,
               class: "dropdown-item",
               href: "#",
-              onClick: withModifiers($setup.paste, ["prevent"])
-            }, [..._cache[21] || (_cache[21] = [
+              onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $setup.paste(), ["prevent"]))
+            }, [..._cache[22] || (_cache[22] = [
               createElementVNode("span", { class: "fa fa-fw fa-paste" }, null, -1),
               createTextVNode("\n                    Paste\n                ", -1)
             ])])) : createCommentVNode("", true),
-            _cache[28] || (_cache[28] = createTextVNode()),
+            _cache[29] || (_cache[29] = createTextVNode()),
             !$setup.content.disabled ? (openBlock(), createElementBlock("a", {
               key: 3,
               class: "dropdown-item",
               href: "#",
               onClick: withModifiers($setup.openTemplates, ["prevent"])
-            }, [..._cache[22] || (_cache[22] = [
+            }, [..._cache[23] || (_cache[23] = [
               createElementVNode("span", { class: "fa fa-fw fa-file-code" }, null, -1),
               createTextVNode("\n                    Insert Template\n                ", -1)
             ])])) : createCommentVNode("", true),
-            _cache[29] || (_cache[29] = createTextVNode()),
-            createElementVNode("a", {
-              class: "dropdown-item",
-              href: "#",
-              onClick: _cache[3] || (_cache[3] = withModifiers(($event) => _ctx.$trigger("tmpl.save", $setup.content, "row"), ["prevent"]))
-            }, [..._cache[23] || (_cache[23] = [
-              createElementVNode("span", { class: "fa fa-fw fa-save" }, null, -1),
-              createTextVNode("\n                  Save as Template\n                ", -1)
-            ])]),
             _cache[30] || (_cache[30] = createTextVNode()),
             createElementVNode("a", {
               class: "dropdown-item",
               href: "#",
-              onClick: _cache[4] || (_cache[4] = withModifiers(($event) => $setup.remove(), ["prevent"]))
+              onClick: _cache[4] || (_cache[4] = withModifiers(($event) => _ctx.$trigger("tmpl.save", $setup.content, "row"), ["prevent"]))
             }, [..._cache[24] || (_cache[24] = [
+              createElementVNode("span", { class: "fa fa-fw fa-save" }, null, -1),
+              createTextVNode("\n                  Save as Template\n                ", -1)
+            ])]),
+            _cache[31] || (_cache[31] = createTextVNode()),
+            createElementVNode("a", {
+              class: "dropdown-item",
+              href: "#",
+              onClick: _cache[5] || (_cache[5] = withModifiers(($event) => $setup.remove(), ["prevent"]))
+            }, [..._cache[25] || (_cache[25] = [
               createElementVNode("span", { class: "fa fa-fw fa-trash" }, null, -1),
               createTextVNode("\n                    Delete\n                ", -1)
             ])])
@@ -7753,15 +7753,15 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
         ])
       ])
     ]),
-    _cache[44] || (_cache[44] = createTextVNode()),
+    _cache[45] || (_cache[45] = createTextVNode()),
     createElementVNode("div", _hoisted_13$3, [
       createVNode($setup["VueDraggable"], mergeProps({
         class: ["card-body page-row__body row", [{ "p-2": $props.child }, `justify-content-${$setup.options.justify_content}`]],
         modelValue: $setup.content.columns,
-        "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $setup.content.columns = $event),
-        onStart: _cache[7] || (_cache[7] = ($event) => $setup.drag = true),
-        onEnd: _cache[8] || (_cache[8] = ($event) => $setup.drag = false),
-        onAdd: _cache[9] || (_cache[9] = withModifiers(() => {
+        "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $setup.content.columns = $event),
+        onStart: _cache[8] || (_cache[8] = ($event) => $setup.drag = true),
+        onEnd: _cache[9] || (_cache[9] = ($event) => $setup.drag = false),
+        onAdd: _cache[10] || (_cache[10] = withModifiers(() => {
         }, ["stop"]))
       }, { handle: ".column-move-handle", group: "column", animation: 300 }, {
         style: { "min-height": "50px" },
@@ -7780,31 +7780,31 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
               child: $props.child
             }, null, 8, ["onDelete", "onDuplicate", "index", "value", "child"]);
           }), 128)),
-          _cache[37] || (_cache[37] = createTextVNode()),
+          _cache[38] || (_cache[38] = createTextVNode()),
           $setup.columns.length === 0 ? (openBlock(), createElementBlock("a", {
             key: 0,
             class: "page-row__body-placeholder text-center p-4 border text-secondary col-12",
             "commented-v-if": "addons.length === 0 && !drag",
             href: "#",
-            onClick: _cache[5] || (_cache[5] = withModifiers(($event) => $setup.addNewColumn(), ["prevent"]))
-          }, [..._cache[36] || (_cache[36] = [
+            onClick: _cache[6] || (_cache[6] = withModifiers(($event) => $setup.addNewColumn(), ["prevent"]))
+          }, [..._cache[37] || (_cache[37] = [
             createElementVNode("span", { class: "fa fa-plus-square fa-3x" }, null, -1)
           ])])) : createCommentVNode("", true)
         ]),
         _: 1
       }, 16, ["class", "modelValue"])
     ]),
-    _cache[45] || (_cache[45] = createTextVNode()),
+    _cache[46] || (_cache[46] = createTextVNode()),
     createElementVNode("div", _hoisted_14$3, [
       createElementVNode("div", _hoisted_15$3, [
         createElementVNode("div", _hoisted_16$3, [
           createElementVNode("button", {
             type: "button",
-            onClick: _cache[10] || (_cache[10] = ($event) => _ctx.$emit("add-new")),
+            onClick: _cache[11] || (_cache[11] = ($event) => _ctx.$emit("add-new")),
             class: "btn btn-sm btn-outline-secondary"
           }, "\n            Add New Row\n          "),
-          _cache[41] || (_cache[41] = createTextVNode()),
-          _cache[42] || (_cache[42] = createElementVNode("button", {
+          _cache[42] || (_cache[42] = createTextVNode()),
+          _cache[43] || (_cache[43] = createElementVNode("button", {
             type: "button",
             class: "btn btn-outline-secondary btn-sm dropdown-toggle dropdown-toggle-split",
             "data-toggle": "dropdown",
@@ -7812,23 +7812,23 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
           }, [
             createElementVNode("span", { class: "visually-hidden sr-only" }, "Toggle Dropdown")
           ], -1)),
-          _cache[43] || (_cache[43] = createTextVNode()),
+          _cache[44] || (_cache[44] = createTextVNode()),
           createElementVNode("div", _hoisted_17$2, [
             createElementVNode("button", {
               type: "button",
               class: "dropdown-item",
-              onClick: _cache[11] || (_cache[11] = ($event) => $setup.paste(true))
-            }, [..._cache[38] || (_cache[38] = [
+              onClick: _cache[12] || (_cache[12] = ($event) => $setup.paste(true))
+            }, [..._cache[39] || (_cache[39] = [
               createElementVNode("span", { class: "fa fa-fw fa-paste" }, null, -1),
               createTextVNode("\n              Paste\n            ", -1)
             ])]),
-            _cache[40] || (_cache[40] = createTextVNode()),
+            _cache[41] || (_cache[41] = createTextVNode()),
             !$props.child ? (openBlock(), createElementBlock("button", {
               key: 0,
               type: "button",
               class: "dropdown-item",
-              onClick: _cache[12] || (_cache[12] = ($event) => _ctx.$emit("open-templates"))
-            }, [..._cache[39] || (_cache[39] = [
+              onClick: _cache[13] || (_cache[13] = ($event) => _ctx.$emit("open-templates"))
+            }, [..._cache[40] || (_cache[40] = [
               createElementVNode("span", { class: "fa fa-fw fa-file-code" }, null, -1),
               createTextVNode("\n              Insert Template\n            ", -1)
             ])])) : createCommentVNode("", true)

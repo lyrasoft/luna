@@ -8,7 +8,7 @@ import { each } from 'lodash-es';
 const props = defineProps<{ modelValue: Record<string, string> }>();
 const emit = defineEmits(['update:modelValue']);
 
-const offsets = reactive({
+const offsets = reactive<Record<string, Record<string, string>>>({
   xs: { top: '', right: '', bottom: '', left: '' },
   md: { top: '', right: '', bottom: '', left: '' },
   lg: { top: '', right: '', bottom: '', left: '' }

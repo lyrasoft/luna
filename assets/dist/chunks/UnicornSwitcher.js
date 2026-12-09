@@ -1,4 +1,5 @@
 import { defineComponent, ref, useModel, mergeModels, openBlock, createElementBlock, normalizeClass, createElementVNode, createTextVNode } from "vue";
+import { uid } from "@windwalker-io/unicorn-next";
 import { _ as _export_sfc } from "./SliderInput.js";
 const _sfc_main = /* @__PURE__ */ defineComponent({
   __name: "UnicornSwitcher",
@@ -32,7 +33,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       if (props.name) {
         idName.value = "input-" + getDashedName(props.name);
       } else {
-        idName.value = "input-switch-" + u.uid();
+        idName.value = "input-switch-" + uid();
       }
     }
     function changed($event) {

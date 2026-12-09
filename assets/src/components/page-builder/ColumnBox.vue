@@ -132,8 +132,8 @@ async function remove() {
   return v;
 }
 
-function duplicateThisAddon(item: Addon, i: number) {
-  const newItem = duplicateAny(item, props.child);
+function duplicateThisAddon(item: Addon | Row, i: number) {
+  const newItem = duplicateAny(item as any, props.child) as Addon | Row | null;
 
   if (newItem) {
     addons.value.splice(i + 1, 0, newItem);
@@ -150,7 +150,7 @@ function addNewRow() {
   content.value.addons.push(row);
 }
 
-function deleteAddon(i) {
+function deleteAddon(i: number) {
   addons.value.splice(i, 1);
 }
 
@@ -233,7 +233,7 @@ watch(() => props.value, () => {
                 <span class="fa fa-arrows-alt-h"></span>
               </button>
 
-              <div class="dropdown-menu dropdown-menu-right dropdown-menu-end px-3" :class="widthMenuOpen">
+              <div class="dropdown-menu dropdown-menu-right dropdown-menu-end px-3" :class="{ show: widthMenuOpen }">
                 <div class="form-group mb-3">
                   <label :for="`input-column-edit-width-desktop--${content.id}`" class="d-block">
                     Desktop Width
@@ -345,11 +345,11 @@ watch(() => props.value, () => {
                 @delete="deleteAddon(i)"
                 @duplicate="duplicateThisAddon(addon, i)"
                 :index="i"
-                :content="addon"
+                :content="addon as Addon"
                 :column="content"></AddonBox>
               <RowBox v-else
                 :index="i"
-                :value="addon"
+                :value="addon as Row"
                 :child="true"
                 @duplicate="duplicateThisAddon(addon, i)"
                 move-handle="move-handle"

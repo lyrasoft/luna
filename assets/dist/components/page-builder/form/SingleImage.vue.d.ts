@@ -2,11 +2,8 @@ type __VLS_Props = {
     id?: string;
     accepted?: string[];
 };
-declare const __VLS_defaultModels: {
-    modelValue: string;
-};
 type __VLS_ModelProps = {
-    modelValue?: typeof __VLS_defaultModels['modelValue'];
+    modelValue?: string;
 };
 type __VLS_PublicProps = __VLS_Props & __VLS_ModelProps;
 declare const __VLS_export: import('vue').DefineComponent<__VLS_PublicProps, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {

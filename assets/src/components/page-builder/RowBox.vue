@@ -265,7 +265,7 @@ watch(() => columns, () => {
                     <span class="fa fa-fw fa-copy"></span>
                     Copy
                 </a>
-                <a class="dropdown-item" href="#" @click.prevent="paste" v-if="!content.disabled">
+                <a class="dropdown-item" href="#" @click.prevent="paste()" v-if="!content.disabled">
                     <span class="fa fa-fw fa-paste"></span>
                     Paste
                 </a>
