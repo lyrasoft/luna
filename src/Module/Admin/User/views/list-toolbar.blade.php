@@ -26,7 +26,7 @@ use Windwalker\Core\Router\SystemUri;
 ?>
 
 <div x-title="toolbar" x-data="{ form: $store.grid.form, grid: $store.grid }">
-    <a class="btn btn-success btn-sm"
+    <a class="btn btn-success btn-solid theme-success btn-sm"
         href="{{ $nav->to('user_edit')->var('new', 1) }}"
         style="min-width: 150px"
     >
@@ -34,7 +34,7 @@ use Windwalker\Core\Router\SystemUri;
         @lang('unicorn.toolbar.new')
     </a>
 
-    <button type="button" class="btn btn-info btn-sm"
+    <button type="button" class="btn btn-info btn-solid theme-info btn-sm"
         @click="grid.validateChecked(null, function () {
             grid.batch('resend');
         });">
@@ -42,16 +42,14 @@ use Windwalker\Core\Router\SystemUri;
         @lang('luna.button.resend.activate.mail')
     </button>
 
-    <button type="button" class="btn btn-dark btn-sm"
-        @click="grid.validateChecked(null, function () {
-            (new bootstrap.Modal('#batch-modal')).show();
-        })"
+    <button type="button" class="btn btn-dark btn-solid theme-inverse btn-sm"
+        @click="grid.validateChecked(null, () => u.$ui.modal.show('#batch-modal'))"
     >
         <i class="fa fa-sliders"></i>
         @lang('unicorn.toolbar.batch')
     </button>
 
-    <button type="button" class="btn btn-outline-danger btn-sm"
+    <button type="button" class="btn btn-outline-danger btn-outline theme-danger btn-sm"
         @click="grid.deleteList()"
     >
         <i class="fa fa-trash"></i>

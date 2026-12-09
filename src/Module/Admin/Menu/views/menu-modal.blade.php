@@ -117,7 +117,7 @@ $order = count($orders[$entity->getParentId()]);
                             </div>
                         </td>
                         <td>
-                            <div class="small text-muted">
+                            <div class="small text-muted fg-secondary">
                                 <?php $viewInstance = $vm->getViewInstance($entity->getView()) ?>
                                 @if ($viewInstance)
                                     @lang('luna.menu.group.' . $viewInstance::getGroup())
@@ -156,7 +156,7 @@ $order = count($orders[$entity->getParentId()]);
             <x-pagination :pagination="$pagination" in-modal>
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

@@ -28,23 +28,22 @@ use Windwalker\Core\Router\SystemUri;
 
 <div x-title="toolbar" x-data="{ form: $store.form }">
     <div class="btn-group">
-        <button type="button" class="btn btn-success btn-sm"
+        <button type="button" class="btn btn-success btn-solid theme-success btn-sm"
             @click="form.post();">
             <span class="fa fa-save"></span>
             @lang('unicorn.toolbar.save')
         </button>
-        <button type="button" class="btn btn-success btn-sm dropdown-toggle dropdown-toggle-split"
+        <button type="button" class="btn btn-success btn-solid theme-success btn-sm dropdown-toggle dropdown-toggle-split"
             data-bs-toggle="dropdown"
-            data-toggle="dropdown"
             aria-haspopup="true"
             aria-expanded="false">
             <span class="caret"></span>
-            <span class="sr-only visually-hidden">Toggle Dropdown</span>
+            <span class="visually-hidden">Toggle Dropdown</span>
         </button>
 
-        <ul class="dropdown-menu dropdown-menu-end">
+        <ul class="dropdown-menu dropdown-menu-end menu menu-end">
             <li>
-                <a class="dropdown-item"
+                <a class="dropdown-item menu-item"
                     href="javascript://"
                     @click="form.post(null, { task: 'save2copy' });">
                     <span class="fa fa-copy"></span>
@@ -53,7 +52,7 @@ use Windwalker\Core\Router\SystemUri;
             </li>
 
             <li>
-                <a class="dropdown-item"
+                <a class="dropdown-item menu-item"
                     href="javascript://"
                     @click="form.post(null, { task: 'save2new' });">
                     <span class="fa fa-plus"></span>
@@ -63,13 +62,13 @@ use Windwalker\Core\Router\SystemUri;
         </ul>
     </div>
 
-    <button type="button" class="btn  btn-primary btn-sm"
+    <button type="button" class="btn  btn-primary btn-solid theme-primary btn-sm"
         @click="form.post(null, { task: 'save2close' });">
         <span class="fa fa-check"></span>
         @lang('unicorn.toolbar.save2close')
     </button>
 
-    <a class="btn btn-default btn-outline-secondary btn-sm"
+    <a class="btn btn-outline-secondary btn-outline theme-secondary btn-sm"
         href="{{ $nav->to('menu_list') }}">
         <span class="fa fa-times"></span>
         @lang('unicorn.toolbar.cancel')

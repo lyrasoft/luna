@@ -95,7 +95,7 @@ $workflow = $app->service(\Unicorn\Workflow\BasicStateWorkflow::class);
                                         </a>
                                     </div>
 
-                                    <div class="text-muted small">{{ $item->alias }}</div>
+                                    <div class="text-muted fg-secondary small">{{ $item->alias }}</div>
                                 </div>
                             </div>
                         </td>
@@ -125,7 +125,7 @@ $workflow = $app->service(\Unicorn\Workflow\BasicStateWorkflow::class);
             <x-pagination :pagination="$pagination" in-modal>
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

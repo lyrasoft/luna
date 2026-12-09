@@ -60,7 +60,7 @@ $orders = [];
 
         @if (count($items))
         {{-- RESPONSIVE TABLE DESC --}}
-        <p class="d-sm-block d-md-none">
+        <p class="d-sm-block sm:d-block d-md-none md:d-none">
             @lang('unicorn.grid.responsive.table.desc')
         </p>
 
@@ -144,7 +144,7 @@ $order = count($orders[$entity->parentId]);
                             </div>
                         </td>
                         <td>
-                            <div class="small text-muted">
+                            <div class="small text-muted fg-secondary">
                                 <?php $viewInstance = $vm->getViewInstance($entity->view) ?>
                                 @if ($viewInstance)
                                     @lang('luna.menu.group.' . $viewInstance::getGroup())
@@ -169,7 +169,7 @@ $order = count($orders[$entity->parentId]);
                             ></x-order-control>
                         </td>
                         <td class="text-center">
-                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                            <button type="button" class="btn btn-sm btn-outline-secondary btn-outline theme-secondary"
                                 @click="grid.deleteItem('{{ $entity->id }}')"
                                 data-dos
                             >
@@ -189,14 +189,14 @@ $order = count($orders[$entity->parentId]);
             <x-pagination :pagination="$pagination">
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>
         @else
             <div class="grid-no-items card bg-light" style="padding: 125px 0;">
                 <div class="card-body text-center">
-                    <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                    <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                 </div>
             </div>
         @endif

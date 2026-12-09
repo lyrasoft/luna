@@ -40,7 +40,7 @@ $types = $widgetService->getWidgetTypes();
                 <h4 class="modal-title" id="create-modal-label">
                     @lang('luna.widget.create.modal.title')
                 </h4>
-                <button type="button" class="close btn-close" data-bs-dismiss="modal" data-dismiss="modal"
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span aria-hidden="true" class="visually-hidden">&times;</span>
                 </button>
@@ -57,7 +57,7 @@ $types = $widgetService->getWidgetTypes();
                                 <h4>
                                     {{ $typeClass::getTypeTitle($lang) }}
                                 </h4>
-                                <div class="small text-muted">
+                                <div class="small text-muted fg-secondary">
                                     {!! $typeClass::getTypeDescription($lang) !!}
                                 </div>
                             </div>

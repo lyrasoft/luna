@@ -1,7 +1,6 @@
 import { useHttpClient, addGlobalValidator, __, prepareAlpine, useMacro, useUnicorn } from "@windwalker-io/unicorn-next";
 import AOS from "aos";
 import "./chunks/usePageBuilderUtilities.js";
-import { Dropdown } from "bootstrap";
 async function useAccountCheck() {
   const { get } = await useHttpClient();
   await addGlobalValidator("account_check", async (account, input, options) => {
@@ -25,13 +24,15 @@ function useCaptcha() {
 }
 async function useLangDropdown() {
   await prepareAlpine(async (Alpine) => {
+    const bs = await import("bootstrap");
+    const Menu = "Dropdown" in bs ? bs.Dropdown : bs.Menu;
     Alpine.data("LangDropdown", (options) => ({
       options,
       dropdown: null,
       items: [],
       loaded: false,
       init() {
-        this.dropdown = Dropdown.getOrCreateInstance(
+        this.dropdown = Menu.getOrCreateInstance(
           // @ts-ignore
           this.$el,
           {
@@ -83,7 +84,7 @@ function createLuna() {
         useLocaleSwitch,
         useAOS
       };
-      useMacro("$luna", $luna);
+      useMacro("$luna", $luna, { skipExisting: true });
     }
   };
 }

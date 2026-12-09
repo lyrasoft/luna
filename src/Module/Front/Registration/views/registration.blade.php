@@ -36,7 +36,7 @@ $app->service(\Lyrasoft\Luna\Script\LunaScript::class)->accountCheck();
             @if ($vm->hasSocialProviders())
                 <div class="d-flex flex-column">
                     @foreach ($vm->getSocialProviders() as $provider => $config)
-                        <button class="btn btn-secondary mb-2"
+                        <button class="btn btn-secondary btn-solid theme-secondary mb-2"
                             type="button"
                             data-dos
                             onclick="form.action = '{{ $nav->to('social_auth')->var('provider', $provider) }}'; form.requestSubmit()">
@@ -66,7 +66,7 @@ $app->service(\Lyrasoft\Luna\Script\LunaScript::class)->accountCheck();
 
             <div class="l-registration-actions mt-4 mb-4">
                 <button type="submit"
-                    class="login-button btn btn-primary btn-block w-100" data-dos>
+                    class="login-button btn btn-primary btn-solid theme-primary w-100" data-dos>
                     @lang('luna.button.register.submit')
                 </button>
             </div>

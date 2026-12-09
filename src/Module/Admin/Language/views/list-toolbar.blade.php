@@ -27,7 +27,7 @@ use Windwalker\Core\Router\SystemUri;
 
 <div x-title="toolbar" x-data="{ form: $store.grid.form, grid: $store.grid }">
     {{-- Create --}}
-    <a class="btn btn-primary btn-sm"
+    <a class="btn btn-primary btn-solid theme-primary btn-sm"
         href="{{ $nav->to('language_edit')->var('new', 1) }}"
         style="min-width: 150px"
     >
@@ -36,7 +36,7 @@ use Windwalker\Core\Router\SystemUri;
     </a>
 
     {{-- Duplicate --}}
-    <button type="button" class="btn btn-info btn-sm"
+    <button type="button" class="btn btn-info btn-solid theme-info btn-sm"
         @click="grid.form.post()"
     >
         <i class="fa fa-clone"></i>
@@ -54,17 +54,15 @@ use Windwalker\Core\Router\SystemUri;
     </x-state-dropdown>
 
     {{-- Batch --}}
-    <button type="button" class="btn btn-dark btn-sm"
-        @click="grid.validateChecked(null, function () {
-            (new bootstrap.Modal('#batch-modal')).show();
-        })"
+    <button type="button" class="btn btn-dark btn-solid theme-inverse btn-sm"
+        @click="grid.validateChecked(null, () => u.$ui.modal.show('#batch-modal'))"
     >
         <i class="fa fa-sliders"></i>
         @lang('unicorn.toolbar.batch')
     </button>
 
     {{-- Delete --}}
-    <button type="button" class="btn btn-outline-danger btn-sm"
+    <button type="button" class="btn btn-outline-danger btn-outline theme-danger btn-sm"
         @click="grid.deleteList()"
     >
         <i class="fa fa-trash"></i>

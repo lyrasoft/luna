@@ -28,7 +28,7 @@ use Windwalker\Core\Router\SystemUri;
 @extends($app->config('luna.view_extends.front.auth') ?? 'global.auth')
 
 @section('content')
-    <form id="forget-form" class="form-horizontal l-forget-request"
+    <form id="forget-form" class="l-forget-request"
         action="{{ $nav->to('forget_request') }}"
         method="POST" enctype="multipart/form-data">
 
@@ -51,7 +51,7 @@ use Windwalker\Core\Router\SystemUri;
 
             <div class="text-center">
                 <p class="reset-button-group">
-                    <button class="request-button btn btn-primary c-btn-width"
+                    <button class="request-button btn btn-primary btn-solid theme-primary c-btn-width"
                         data-dos>
                         @lang('luna.forget.button.request')
                     </button>

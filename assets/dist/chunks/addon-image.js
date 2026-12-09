@@ -3,7 +3,6 @@ import "@windwalker-io/unicorn-next";
 import { u as useAddonDefaults } from "./useAddonDefaults.js";
 import "aos";
 import "./usePageBuilderUtilities.js";
-import "bootstrap";
 import { B as ButtonRadio } from "./ButtonRadio.js";
 import { S as SingleImage } from "./SingleImage.js";
 import { S as SliderInput, _ as _export_sfc } from "./SliderInput.js";

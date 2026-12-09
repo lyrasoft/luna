@@ -6,9 +6,9 @@ import {
   useDisableOnSubmit,
   useGrid,
   useGridComponent,
-  useUniDirective
+  useUniDirective,
+  useUITheme
 } from '@windwalker-io/unicorn-next';
-import { Modal } from 'bootstrap';
 
 const formSelector = '#admin-form';
 
@@ -24,15 +24,19 @@ useCheckboxesMultiSelect(formSelector);
 const $modal = document.querySelector<HTMLDivElement>('#user-switch-modal');
 const $switchUserId = $modal?.querySelector<HTMLInputElement>('[data-role=user_id]')!;
 
-$modal?.addEventListener('hidden.bs.modal', () => {
+const resetSwitchUser = () => {
   $switchUserId.value = '';
-});
+};
+
+// BS5 modal event / BS6 native <dialog> event
+$modal?.addEventListener('hidden.bs.modal', resetSwitchUser);
+$modal?.addEventListener('close', resetSwitchUser);
 
 useUniDirective<HTMLButtonElement>('user-switch-button', {
   mounted(el, { value }) {
     value = JSON.parse(value || '{}');
     el.addEventListener('click', () => {
-      Modal.getOrCreateInstance($modal!).show();
+      useUITheme().modal.show($modal!);
       $switchUserId.value = value.id;
       $modal!.querySelector('[data-role=user_name]')!.textContent = value.name;
     });

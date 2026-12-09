@@ -6,9 +6,9 @@ import {
   useFormComponent,
   useFormValidation,
   useFormValidationInstance,
-  useKeepAlive
+  useKeepAlive,
+  useUITheme
 } from '@windwalker-io/unicorn-next';
-import { Modal } from 'bootstrap';
 import { usePageBuilder } from '@lyrasoft/luna';
 import css from '@lyrasoft/luna/dist/luna-admin.css?inline';
 
@@ -38,11 +38,9 @@ const titleInput = document.querySelector<HTMLInputElement>('#input-item-title')
 const aliasInput = document.querySelector<HTMLInputElement>('#input-item-alias')!;
 
 if (url.searchParams.get('new') === '1' || titleInput.value === '') {
-  const modal = Modal.getOrCreateInstance('#options-modal');
-
   aliasInput.value = '';
 
-  modal.show();
+  useUITheme().modal.show('#options-modal');
 
   setTimeout(() => {
     titleInput.focus();

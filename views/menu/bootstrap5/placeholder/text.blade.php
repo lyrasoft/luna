@@ -7,13 +7,13 @@ namespace App\View;
 /**
  * Global variables
  * --------------------------------------------------------------
- * @var  $app       AppContext      Application context.
- * @var  $vm        MenuListView The view model object.
- * @var  $uri       SystemUri       System Uri information.
- * @var  $chronos   ChronosService  The chronos datetime service.
- * @var  $nav       Navigator       Navigator object to build route.
- * @var  $asset     AssetService    The Asset manage service.
- * @var  $lang      LangService     The language translation service.
+ * @var    $app       AppContext      Application context.
+ * @var    $vm        MenuListView The view model object.
+ * @var    $uri       SystemUri       System Uri information.
+ * @var    $chronos   ChronosService  The chronos datetime service.
+ * @var    $nav       Navigator       Navigator object to build route.
+ * @var    $asset     AssetService    The Asset manage service.
+ * @var    $lang      LangService     The language translation service.
  */
 
 use Lyrasoft\Luna\Menu\AbstractMenuView;
@@ -27,8 +27,6 @@ use Windwalker\Core\Language\LangService;
 use Windwalker\Core\Router\Navigator;
 use Windwalker\Core\Router\SystemUri;
 use Lyrasoft\Luna\Module\Admin\Menu\MenuListView;
-use Windwalker\DOM\DOMElement;
-use Windwalker\DOM\HTMLElement;
 
 /**
  * @var $item         MenuNode|DbMenuNode
@@ -39,7 +37,7 @@ $text = $item->getValue()?->variables['text'] ?? '';
 
 $attrs = $item->getHTMLAttributes();
 $attrs['class'] ??= '';
-$attrs['class'] .= ' text-muted d-block m-3';
+$attrs['class'] .= ' text-muted fg-secondary d-block m-3';
 $attrs['data-level'] = $item->getDepth();
 ?>
 

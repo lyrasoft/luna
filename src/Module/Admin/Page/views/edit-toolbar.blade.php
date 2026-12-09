@@ -29,7 +29,7 @@ $pageService = $app->service(\Lyrasoft\Luna\PageBuilder\PageService::class);
 ?>
 
 <div x-title="toolbar" x-data="{ form: $store.form }">
-    <button type="button" class="btn btn-success btn-sm" id="js-save-button"
+    <button type="button" class="btn btn-success btn-solid theme-success btn-sm" id="js-save-button"
         data-task="save"
         style="width: 150px"
     >
@@ -37,7 +37,7 @@ $pageService = $app->service(\Lyrasoft\Luna\PageBuilder\PageService::class);
         @lang('unicorn.toolbar.save')
     </button>
 
-    <button type="button" class="btn btn-info btn-sm luna-button-options"
+    <button type="button" class="btn btn-info btn-solid theme-info btn-sm luna-button-options"
         data-bs-toggle="modal"
         data-bs-target="#options-modal"
     >
@@ -48,13 +48,13 @@ $pageService = $app->service(\Lyrasoft\Luna\PageBuilder\PageService::class);
     @if ($item ?? null)
         <a href="{{ $nav->to('front::page', ['path' => $item->getAlias(), 'preview' => $pageService->genPreviewSecret($item->getId())]) }}"
             target="_blank"
-            class="btn btn-sm btn-outline-primary js-preview-button">
+            class="btn btn-sm btn-outline-primary btn-outline theme-primary js-preview-button">
             <span class="fa fa-eye"></span>
             @lang('luna.page.button.preview')
         </a>
     @endif
 
-    <a class="btn btn-default btn-outline-secondary btn-sm"
+    <a class="btn btn-outline-secondary btn-outline theme-secondary btn-sm"
         href="{{ $nav->to('page_list') }}">
         <span class="fa fa-times"></span>
         @lang('unicorn.toolbar.cancel')

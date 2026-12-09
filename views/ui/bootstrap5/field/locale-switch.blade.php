@@ -29,7 +29,7 @@ use Windwalker\Core\Router\Navigator;
 use Windwalker\Core\Router\SystemUri;
 
 /**
- * @var LocaleSwitchField $field
+ * @var  LocaleSwitchField  $field
  */
 
 $app->service(UnicornScript::class)
@@ -81,7 +81,7 @@ $languageField->setValue($value, '*');
                     {{ $currentLang?->code }}
                     </span>
                 </h4>
-                <div class="small text-muted">
+                <div class="small text-muted fg-secondary">
                     <span class="{{ $localeService->getFlagIconClass($currentLang?->image ?? '') }}"></span>
                     {{ $currentLang?->titleNative }}
                 </div>
@@ -148,14 +148,14 @@ $jsOptions = [
                 @foreach ($languages as $language)
                     <?php
                     $item = $field->getItemByLandCode($language->code);
-                    $titleField = $field->getTitleField();
+$titleField = $field->getTitleField();
 
-                    $active = (string) $item?->$idName === (string) $currentId;
-                    ?>
+$active = (string) $item?->$idName === (string) $currentId;
+?>
                     <div
                         class="list-group-item d-flex align-items-center gap-2 {{ $active ? 'active' : '' }} {{ $item ? '' : 'bg-light' }}">
                         <div class="flex-grow-1">
-                            <div class="small {{ $active ? '' : 'text-muted' }} mb-2">
+                            <div class="small {{ $active ? '' : 'text-muted fg-secondary' }} mb-2">
                                 <span class="{{ $localeService->getFlagIconClass($language->image) }}"></span>
                                 <strong>{{ $language->title }}</strong>
                                 - {{ $language->titleNative }}
@@ -174,7 +174,7 @@ $jsOptions = [
                                     {{ $item->$titleField }}
                                 </h6>
                             @else
-                                <div class="text-muted">
+                                <div class="text-muted fg-secondary">
                                     @lang('luna.field.locale.switch.empty')
                                 </div>
                             @endif

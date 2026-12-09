@@ -55,7 +55,7 @@ unset($tabs['meta']);
         </div>
 
         <div class="row">
-            <div class="col-lg-7">
+            <div class="col-lg-7 lg:col-7">
                 <ul class="nav nav-tabs" role="tablist">
                     <?php $i = 0; ?>
                     @foreach ($tabs as $name => $tab)
@@ -99,7 +99,7 @@ unset($tabs['meta']);
                 @endforeach
                 </div>
             </div>
-            <div class="col-lg-5">
+            <div class="col-lg-5 lg:col-5">
                 <x-fieldset name="meta" :title="$lang('unicorn.fieldset.meta')"
                     :form="$form"
                     class="mb-4"

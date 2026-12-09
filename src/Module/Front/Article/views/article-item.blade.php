@@ -40,7 +40,7 @@ use Windwalker\Core\Router\SystemUri;
                 </h1>
             </header>
 
-            <div class="text-muted my-4">
+            <div class="text-muted fg-secondary my-4">
                 <div>
                     <i class="fa fa-calendar-days"></i>
                     {{ $chronos->toLocalFormat($item->created, 'Y/m/d H:i:s') }}

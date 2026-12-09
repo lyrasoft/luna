@@ -121,7 +121,7 @@ $loginName = $luna->getLoginName();
                         {{-- NAME --}}
                         <td class="searchable">
                             <div class="d-flex align-items-center">
-                                <div class="user-avatar-wrapper mr-2">
+                                <div class="user-avatar-wrapper me-2">
                                     @if (method_exists($entity, 'getAvatar'))
                                         @if ($entity->getAvatar())
                                             <img class="c-user-avatar rounded-circle me-2"
@@ -144,7 +144,7 @@ $loginName = $luna->getLoginName();
                                         </a>
                                     </div>
 
-                                    <span class="small user-email text-muted">{{ $item->email }}</span>
+                                    <span class="small user-email text-muted fg-secondary">{{ $item->email }}</span>
                                 </div>
                             </div>
                         </td>
@@ -186,7 +186,7 @@ $loginName = $luna->getLoginName();
             <x-pagination :pagination="$pagination" in-modal>
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

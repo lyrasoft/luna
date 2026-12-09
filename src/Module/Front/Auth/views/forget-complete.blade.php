@@ -33,7 +33,7 @@ use Windwalker\Core\Router\SystemUri;
             @lang('luna.forget.complete.desc')
         </div>
         <div>
-            <a class="btn btn-primary btn-block w-100"
+            <a class="btn btn-primary btn-solid theme-primary w-100"
                 href="{{ $nav->to('login') }}">
                 @lang('luna.forget.complete.go.login.button')
             </a>

@@ -35,7 +35,7 @@ $pageService = $app->retrieve(PageService::class);
 
 <div x-title="toolbar" x-data="{ form: $store.form }">
     <div class="btn-group">
-        <button type="button" class="btn btn-success btn-sm"
+        <button type="button" class="btn btn-success btn-solid theme-success btn-sm"
             data-task="save"
             @click="form.post();"
             style="width: 150px"
@@ -43,17 +43,16 @@ $pageService = $app->retrieve(PageService::class);
             <span class="fa fa-save"></span>
             @lang('unicorn.toolbar.save')
         </button>
-        <button type="button" class="btn btn-success btn-sm dropdown-toggle dropdown-toggle-split"
+        <button type="button" class="btn btn-success btn-solid theme-success btn-sm dropdown-toggle dropdown-toggle-split"
             data-bs-toggle="dropdown"
-            data-toggle="dropdown"
             aria-haspopup="true"
             aria-expanded="false">
             <span class="caret"></span>
-            <span class="sr-only visually-hidden">Toggle Dropdown</span>
+            <span class="visually-hidden">Toggle Dropdown</span>
         </button>
 
-        <div class="dropdown-menu dropdown-menu-end">
-            <a class="dropdown-item"
+        <div class="dropdown-menu dropdown-menu-end menu menu-end">
+            <a class="dropdown-item menu-item"
                 data-task="save"
                 href="javascript://"
                 @click="form.post(null, { task: 'save2copy' });">
@@ -61,7 +60,7 @@ $pageService = $app->retrieve(PageService::class);
                 @lang('unicorn.toolbar.save2copy')
             </a>
 
-            <a class="dropdown-item"
+            <a class="dropdown-item menu-item"
                 data-task="save"
                 href="javascript://"
                 @click="form.post(null, { task: 'save2new' });">
@@ -71,7 +70,7 @@ $pageService = $app->retrieve(PageService::class);
         </div>
     </div>
 
-    <button type="button" class="btn  btn-primary btn-sm"
+    <button type="button" class="btn  btn-primary btn-solid theme-primary btn-sm"
         data-task="save"
         @click="form.post(null, { task: 'save2close' });">
         <span class="fa fa-check"></span>
@@ -88,14 +87,14 @@ $pageService = $app->retrieve(PageService::class);
             }
         @endphp
         <a href="{{ $previewLink }}"
-            class="btn btn-outline-primary btn-sm"
+            class="btn btn-outline-primary btn-outline theme-primary btn-sm"
             target="_blank">
             <span class="fa fa-eye"></span>
             @lang('unicorn.toolbar.preview')
         </a>
     @endif
 
-    <a class="btn btn-default btn-outline-secondary btn-sm"
+    <a class="btn btn-outline-secondary btn-outline theme-secondary btn-sm"
         href="{{ $nav->to('article_list') }}">
         <span class="fa fa-times"></span>
         @lang('unicorn.toolbar.cancel')

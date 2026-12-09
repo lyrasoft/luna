@@ -83,7 +83,7 @@ $callback = $app->input('callback');
                                 data-instance-id="{{ $callback }}"
                                 data-payload="@json($data)"
                             >
-                                <span class="fa fa-angle-right text-muted"></span>
+                                <span class="fa fa-angle-right text-muted fg-secondary"></span>
                                 {{ $item->title }}
                             </a>
                         </td>
@@ -103,7 +103,7 @@ $callback = $app->input('callback');
             <x-pagination :pagination="$pagination" in-modal>
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

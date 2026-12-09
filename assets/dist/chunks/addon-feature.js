@@ -3,7 +3,6 @@ import "@windwalker-io/unicorn-next";
 import { u as useAddonDefaults } from "./useAddonDefaults.js";
 import "aos";
 import "./usePageBuilderUtilities.js";
-import "bootstrap";
 import { B as BoxOffset } from "./BoxOffset.js";
 import { B as ButtonRadio } from "./ButtonRadio.js";
 import { R as RwdTitleOptions, C as ColorInput } from "./RwdTitleOptions.js";

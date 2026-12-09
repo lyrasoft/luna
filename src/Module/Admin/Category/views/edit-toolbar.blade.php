@@ -27,20 +27,20 @@ use Windwalker\Core\Router\SystemUri;
 ?>
 
 <div x-title="toolbar" x-data="{ form: $store.form }">
-    <button type="button" class="btn btn-success btn-sm"
+    <button type="button" class="btn btn-success btn-solid theme-success btn-sm"
         style="width: 150px"
         @click="form.post();">
         <span class="fa fa-save"></span>
         @lang('unicorn.toolbar.save')
     </button>
 
-    <button type="button" class="btn  btn-primary btn-sm"
+    <button type="button" class="btn  btn-primary btn-solid theme-primary btn-sm"
         @click="form.post(null, {task: 'save2close'});">
         <span class="fa fa-check"></span>
         @lang('unicorn.toolbar.save2close')
     </button>
 
-    <a class="btn btn-default btn-outline-secondary btn-sm"
+    <a class="btn btn-outline-secondary btn-outline theme-secondary btn-sm"
         href="{{ $nav->to('category_list', array('type' => $type)) }}">
         <span class="fa fa-times"></span>
         @lang('unicorn.toolbar.cancel')

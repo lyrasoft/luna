@@ -33,9 +33,9 @@ use Windwalker\Core\Router\SystemUri;
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="user-switch-modal-label">
-                    @lang('luna.user.switch.modal.title'): <span class="font-weight-bold fw-bold" data-role="user_name"></span>
+                    @lang('luna.user.switch.modal.title'): <span class="fw-bold" data-role="user_name"></span>
                 </h5>
-                <button type="button" class="btn-close close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                     <span class="visually-hidden" aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -47,8 +47,8 @@ use Windwalker\Core\Router\SystemUri;
 
                     <div class="row">
                         {{-- Front User --}}
-                        <div class="col-md-6 mb-3">
-                            <button class="card btn btn-outline-dark w-100 h-100" type="button"
+                        <div class="col-md-6 md:col-6 mb-3">
+                            <button class="card btn btn-outline-dark btn-outline theme-dark w-100 h-100" type="button"
                                 data-role="switch_button"
                                 data-stage="front"
                                 data-options='{}'
@@ -65,8 +65,8 @@ use Windwalker\Core\Router\SystemUri;
                         </div>
 
                         {{-- Front User Keep Access --}}
-                        <div class="col-md-6 mb-3">
-                            <button class="card btn btn-outline-dark w-100 h-100" type="button"
+                        <div class="col-md-6 md:col-6 mb-3">
+                            <button class="card btn btn-outline-dark btn-outline theme-dark w-100 h-100" type="button"
                                 data-role="switch_button"
                                 data-stage="front"
                                 data-options='{"keepaccess": 1}'
@@ -83,8 +83,8 @@ use Windwalker\Core\Router\SystemUri;
                         </div>
 
                         {{-- Admin User --}}
-                        <div class="col-md-6 mb-3">
-                            <button class="card btn btn-outline-dark w-100 h-100" type="button"
+                        <div class="col-md-6 md:col-6 mb-3">
+                            <button class="card btn btn-outline-dark btn-outline theme-dark w-100 h-100" type="button"
                                 data-role="switch_button"
                                 data-stage="admin"
                                 data-options='{}'
@@ -101,8 +101,8 @@ use Windwalker\Core\Router\SystemUri;
                         </div>
 
                         {{-- Admin User Keep Access --}}
-                        <div class="col-md-6 mb-3">
-                            <button class="card btn btn-outline-dark w-100 h-100" type="button"
+                        <div class="col-md-6 md:col-6 mb-3">
+                            <button class="card btn btn-outline-dark btn-outline theme-dark w-100 h-100" type="button"
                                 data-role="switch_button"
                                 data-stage="admin"
                                 data-options='{"keepaccess": 1}'

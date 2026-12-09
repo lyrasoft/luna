@@ -27,7 +27,7 @@ use Windwalker\Core\Router\SystemUri;
 ?>
 
 <div x-title="toolbar" x-data="{ form: $store.grid.form, grid: $store.grid }">
-    <a class="btn btn-primary btn-sm"
+    <a class="btn btn-primary btn-solid theme-primary btn-sm"
         href="{{ $nav->to('category_edit', ['new' => true]) }}"
         style="width: 150px"
     >
@@ -45,7 +45,7 @@ use Windwalker\Core\Router\SystemUri;
         @lang('unicorn.toolbar.state.change')
     </x-state-dropdown>
 
-    <button type="button" class="btn btn-default btn-outline-primary btn-sm"
+    <button type="button" class="btn btn-outline-primary btn-outline theme-primary btn-sm"
         @click="grid.batch('rebuild');"
         data-bs-toggle="tooltip"
         title="@lang('luna.toolbar.rebuild.desc')"
@@ -54,15 +54,13 @@ use Windwalker\Core\Router\SystemUri;
         @lang('luna.toolbar.rebuild')
     </button>
 
-    <button type="button" class="btn btn-dark btn-sm"
-        @click="grid.validateChecked(null, function () {
-            (new bootstrap.Modal('#batch-modal')).show();
-        })">
+    <button type="button" class="btn btn-dark btn-solid theme-inverse btn-sm"
+        @click="grid.validateChecked(null, () => u.$ui.modal.show('#batch-modal'))">
         <span class="fa fa-sliders fa-sliders-h"></span>
         @lang('unicorn.toolbar.batch')
     </button>
 
-    <button type="button" class="btn btn-default btn-outline-danger btn-sm"
+    <button type="button" class="btn btn-outline-danger btn-outline theme-danger btn-sm"
         @click="grid.deleteList();">
         <span class="fa fa-trash"></span>
         @lang('unicorn.toolbar.delete')

@@ -62,7 +62,8 @@ class EditForm
             ->aiComplete(true)
             ->editorOptions(
                 new NuxtFieldOptions(
-                    captionFigure: true
+                    captionFigure: true,
+                    height: 500,
                 )
             );
 
@@ -72,7 +73,8 @@ class EditForm
             ->aiComplete(true)
             ->editorOptions(
                 new NuxtFieldOptions(
-                    captionFigure: true
+                    captionFigure: true,
+                    height: 500,
                 )
             );
     }

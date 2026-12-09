@@ -52,7 +52,7 @@ $rememberMeService = $app->retrieve(RememberMeService::class);
             @endif
 
             <p class="login-button-group">
-                <button class="login-button btn btn-primary w-100"
+                <button class="login-button btn btn-primary btn-solid theme-primary w-100"
                     data-dos>
                     @lang('luna.button.login')
                 </button>

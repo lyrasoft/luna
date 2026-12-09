@@ -52,7 +52,7 @@ $orders = [];
 
         @if (count($items))
         {{-- RESPONSIVE TABLE DESC --}}
-        <p class="d-sm-block d-md-none">
+        <p class="d-sm-block sm:d-block d-md-none md:d-none">
             @lang('unicorn.grid.responsive.table.desc')
         </p>
 
@@ -155,7 +155,7 @@ $entity = $vm->prepareItem($item);
                                         </a>
                                     </div>
 
-                                    <div class="text-muted small">{{ $item->alias }}</div>
+                                    <div class="text-muted fg-secondary small">{{ $item->alias }}</div>
                                 </div>
                             </div>
                         </td>
@@ -189,7 +189,7 @@ $entity = $vm->prepareItem($item);
 
                         {{-- DELETE --}}
                         <td class="text-center">
-                            <button type="button" class="btn btn-default btn-outline-secondary btn-sm"
+                            <button type="button" class="btn btn-outline-secondary btn-outline theme-secondary btn-sm"
                                 data-bs-toggle="tooltip"
                                 @click="grid.deleteItem({{ $item->id }});"
                                 title="@lang('unicorn.toolbar.delete')">
@@ -211,14 +211,14 @@ $entity = $vm->prepareItem($item);
             <x-pagination :pagination="$pagination">
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>
         @else
             <div class="grid-no-items card bg-light" style="padding: 125px 0;">
                 <div class="card-body text-center">
-                    <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                    <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                 </div>
             </div>
         @endif

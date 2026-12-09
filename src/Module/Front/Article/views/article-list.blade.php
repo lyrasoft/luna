@@ -35,11 +35,11 @@ use Windwalker\Core\Router\SystemUri;
         @foreach ($items as $item)
             <div class="card mb-4">
                 <div class="card-body row">
-                    <div class="col-md-3">
+                    <div class="col-md-3 md:col-3">
                         <img class="img-fluid rounded" src="{{ $item->image }}" alt="Image">
                     </div>
 
-                    <div class="col-md-9">
+                    <div class="col-md-9 md:col-9">
                         <div class="mb-3">
                             <h4>
                                 <a href="{{ $nav->to('article_item')->id($item->id)->alias($item->alias) }}">

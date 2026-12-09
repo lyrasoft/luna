@@ -54,7 +54,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
         </x-filter-bar>
 
             {{-- RESPONSIVE TABLE DESC --}}
-            <p class="d-sm-block d-md-none">
+            <p class="d-sm-block sm:d-block d-md-none md:d-none">
                 @lang('unicorn.grid.responsive.table.desc')
             </p>
 
@@ -140,7 +140,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
                                         {{ $item->title }}
                                     </a>
                                 </div>
-                                <div class="small text-muted">
+                                <div class="small text-muted fg-secondary">
                                     <i class="fa fa-earth-asia"></i>
                                     {{ $item->alias }}
                                 </div>
@@ -174,7 +174,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
                                 </div>
                             </td>
                             <td class="text-center">
-                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                <button type="button" class="btn btn-sm btn-outline-secondary btn-outline theme-secondary"
                                     @click="grid.deleteItem('{{ $entity->id }}')"
                                     data-dos
                                 >
@@ -189,7 +189,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
                         <tr>
                             <td colspan="20">
                                 <div class="c-grid-no-items text-center" style="padding: 125px 0;">
-                                    <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                                    <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                                 </div>
                             </td>
                         </tr>
@@ -202,7 +202,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
                 <x-pagination :pagination="$pagination">
                     <x-slot name="end">
                         <x-pagination-jump :pagination="$pagination" />
-                        <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                        <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                     </x-slot>
                 </x-pagination>
             </div>

@@ -88,7 +88,7 @@ $workflow = $app->service(\Unicorn\Workflow\BasicStateWorkflow::class);
                         <td>
                             <div class="d-flex">
                                 <div class="me-1">
-                                    <span class="fa fa-angle-right text-muted"></span>
+                                    <span class="fa fa-angle-right text-muted fg-secondary"></span>
                                 </div>
                                 <div>
                                     <div>
@@ -100,7 +100,7 @@ $workflow = $app->service(\Unicorn\Workflow\BasicStateWorkflow::class);
                                             {{ $item->title }}
                                         </a>
                                     </div>
-                                    <div class="small text-muted">
+                                    <div class="small text-muted fg-secondary">
                                         {{ $item->alias }}
                                     </div>
                                 </div>
@@ -132,7 +132,7 @@ $workflow = $app->service(\Unicorn\Workflow\BasicStateWorkflow::class);
             <x-pagination :pagination="$pagination" in-modal>
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>

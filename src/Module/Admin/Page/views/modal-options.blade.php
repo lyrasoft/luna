@@ -32,23 +32,22 @@ use Windwalker\Core\Router\SystemUri;
                 <h5 class="modal-title" id="options-modal-label">
                     @lang('luna.page.modal.basic.title')
                 </h5>
-                <button type="button" class="btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="visually-hidden">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-lg-6">
+                    <div class="col-lg-6 lg:col-6">
                         <x-fieldset :form="$form" name="basic"></x-fieldset>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-lg-6 lg:col-6">
                         <x-fieldset :form="$form" name="meta"></x-fieldset>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary"
-                    data-dismiss="modal"
+                <button type="button" class="btn btn-primary btn-solid theme-primary"
                     data-bs-dismiss="modal"
                 >
                     <span class="fa fa-check"></span>

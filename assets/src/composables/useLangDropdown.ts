@@ -1,8 +1,10 @@
 import { prepareAlpine, useHttpClient } from '@windwalker-io/unicorn-next';
-import { Dropdown } from 'bootstrap';
 
 export async function useLangDropdown() {
   await prepareAlpine(async (Alpine) => {
+    const bs = await import('bootstrap');
+    const Menu: any = 'Dropdown' in bs ? bs.Dropdown : bs.Menu;
+
     Alpine.data('LangDropdown', (options: any) => ({
       options,
       dropdown: null,
@@ -10,7 +12,7 @@ export async function useLangDropdown() {
       loaded: false,
 
       init() {
-        this.dropdown = Dropdown.getOrCreateInstance(
+        this.dropdown = Menu.getOrCreateInstance(
           // @ts-ignore
           this.$el,
           {

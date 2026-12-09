@@ -20,7 +20,7 @@ export function createLuna() {
         useAOS,
       };
 
-      useMacro('$luna', $luna);
+      useMacro('$luna', $luna, { skipExisting: true });
     }
   };
 }

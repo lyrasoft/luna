@@ -28,14 +28,14 @@ use Windwalker\Core\Router\SystemUri;
 @extends($app->config('luna.view_extends.front.auth') ?? 'global.auth')
 
 @section('content')
-    <form id="reset-form" class="form-horizontal l-forget-request"
+    <form id="reset-form" class="l-forget-request"
         action="{{ $nav->to('forget_reset') }}"
         uni-form-validate
         method="POST"
         enctype="multipart/form-data"
     >
         <div class="container">
-            <div class="form-group mb-3" uni-field-validate>
+            <div class="mb-3" uni-field-validate>
                 <label for="input-password" class="form-label">
                     @lang('luna.user.field.password')
                 </label>
@@ -49,7 +49,7 @@ use Windwalker\Core\Router\SystemUri;
             </div>
 
 
-            <div class="form-group mb-3" uni-field-validate>
+            <div class="mb-3" uni-field-validate>
                 <label for="input-password2" class="form-label">
                     @lang('luna.user.field.password.confirm')
                 </label>
@@ -64,7 +64,7 @@ use Windwalker\Core\Router\SystemUri;
             </div>
 
             <p class="reset-button-group">
-                <button class="reset-button btn btn-primary btn-block"
+                <button class="reset-button btn btn-primary btn-solid theme-primary w-100"
                     data-dos>
                     @lang('luna.forget.button.reset')
                 </button>

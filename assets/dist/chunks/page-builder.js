@@ -4,7 +4,6 @@ import { u as useEventListener$1, S as SingleImage } from "./SingleImage.js";
 import { VueDraggable } from "vue-draggable-plus";
 import "aos";
 import { a as arrayMap, t as toFinite, u as usePageBuilderUtilities } from "./usePageBuilderUtilities.js";
-import { Tooltip } from "bootstrap";
 import { i as isIterateeCall, _ as _export_sfc, S as SliderInput, d as defaultsDeep } from "./SliderInput.js";
 import { k as keys, B as BoxOffset } from "./BoxOffset.js";
 import { B as ButtonRadio } from "./ButtonRadio.js";
@@ -12,6 +11,7 @@ import { C as ColorInput, R as RwdTitleOptions } from "./RwdTitleOptions.js";
 import { U as UnicornSwitcher } from "./UnicornSwitcher.js";
 import { R as RwdGroup } from "./RwdGroup.js";
 import { g as getDefaultExportFromCjs } from "./_commonjsHelpers.js";
+import { Tooltip } from "bootstrap";
 import { useLoading } from "@lyrasoft/ts-toolkit/vue";
 function baseValues(object, props) {
   return arrayMap(props, function(key) {

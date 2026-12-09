@@ -49,7 +49,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
 
         @if (count($items))
         {{-- RESPONSIVE TABLE DESC --}}
-        <p class="d-sm-block d-md-none">
+        <p class="d-sm-block sm:d-block d-md-none md:d-none">
             @lang('unicorn.grid.responsive.table.desc')
         </p>
 
@@ -133,7 +133,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
                                     {{ $item->title ?: '(No Title)' }}
                                 </a>
                             </div>
-                            <div class="small text-muted">
+                            <div class="small text-muted fg-secondary">
                                 {{ $item->alias }}
                             </div>
                         </td>
@@ -157,7 +157,7 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
                             </td>
                         @endif
                         <td class="text-center">
-                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                            <button type="button" class="btn btn-sm btn-outline-secondary btn-outline theme-secondary"
                                 @click="grid.deleteItem('{{ $entity->id }}')"
                                 data-dos
                             >
@@ -177,14 +177,14 @@ $localeService = $app->service(\Lyrasoft\Luna\Services\LocaleService::class);
             <x-pagination :pagination="$pagination">
                 <x-slot name="end">
                     <x-pagination-jump :pagination="$pagination" />
-                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                    <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                 </x-slot>
             </x-pagination>
         </div>
         @else
             <div class="grid-no-items card bg-light" style="padding: 125px 0;">
                 <div class="card-body text-center">
-                    <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                    <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                 </div>
             </div>
         @endif

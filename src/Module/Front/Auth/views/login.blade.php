@@ -44,7 +44,7 @@ $uniScript->addRoute('@auth_ajax');
                             @lang('luna.login.message.not.activated')
                         </p>
                         <div>
-                            <button type="button" class="btn btn-info"
+                            <button type="button" class="btn btn-info btn-solid theme-info"
                                 data-dos
                                 onclick="form.action = '{{ $nav->to('resend_activate', ['email' => $reActivate]) }}'; form.requestSubmit()">
                                 @lang('luna.button.resend.activate.mail')
@@ -57,7 +57,7 @@ $uniScript->addRoute('@auth_ajax');
             @if ($vm->hasSocialProviders())
                 <div class="d-flex flex-column">
                     @foreach ($vm->getSocialProviders() as $provider => $config)
-                        <button class="btn btn-secondary mb-2"
+                        <button class="btn btn-secondary btn-solid theme-secondary mb-2"
                             type="button"
                             data-dos
                             onclick="form.action = '{{ $nav->to('social_auth')->var('provider', $provider) }}'; form.requestSubmit()">
@@ -85,7 +85,7 @@ $uniScript->addRoute('@auth_ajax');
         >
             <x-fieldset :form="$form"></x-fieldset>
 
-            <div class="d-flex flex-column flex-sm-row justify-content-between mt-3 mb-5 gap-3">
+            <div class="d-flex flex-column flex-sm-row sm:flex-row justify-content-between mt-3 mb-5 gap-3">
                 @if ($rememberMeService->isEnabled())
                 <div class="l-login__remember">
                     <div id="input-user-remember-control" class="form-check checkbox checkbox-primary">
@@ -108,12 +108,12 @@ $uniScript->addRoute('@auth_ajax');
 
             <div class="l-login__buttons c-login-buttons d-flex flex-column mb-4">
                 <button type="submit"
-                    class="c-login-button btn btn-primary mb-3"
+                    class="c-login-button btn btn-primary btn-solid theme-primary mb-3"
                     data-dos
                 >
                     @lang('luna.button.login')
                 </button>
-                <a class="c-register-button btn btn-success"
+                <a class="c-register-button btn btn-success btn-solid theme-success"
                     href="{{ $nav->to('registration') }}">
                     <span class="fa fa-user-plus"></span>
                     @lang('luna.button.register')

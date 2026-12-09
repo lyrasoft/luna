@@ -43,7 +43,7 @@ $idName = $metadata->getMainKey();
 $id = $item?->$idName;
 
 /**
- * @var ComponentAttributes $attributes
+ * @var  ComponentAttributes  $attributes
  */
 
 $props = $attributes->props(
@@ -104,12 +104,12 @@ $currentLang = $item?->$langField ?: '*';
             </template>
         </template>
         <template x-if="loaded && items.length === 0">
-            <div class="text-muted p-2 text-nowrap">
+            <div class="text-muted fg-secondary p-2 text-nowrap">
                 @lang('luna.lang.dropdown.empty')
             </div>
         </template>
         <template x-if="!loaded">
-            <div class="text-muted p-2 text-nowrap">
+            <div class="text-muted fg-secondary p-2 text-nowrap">
                 @lang('luna.lang.dropdown.loading')
             </div>
         </template>

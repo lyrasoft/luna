@@ -52,7 +52,7 @@ $localeService = $app->service(LocaleService::class);
 
         @if (count($items))
             {{-- RESPONSIVE TABLE DESC --}}
-            <div class="d-block d-lg-none mb-3">
+            <div class="d-block d-lg-none lg:d-none mb-3">
                 @lang('unicorn.grid.responsive.table.desc')
             </div>
 
@@ -109,7 +109,7 @@ $localeService = $app->service(LocaleService::class);
                                     @lang('unicorn.field.ordering')
                                 </x-sort>
                                 @if($vm->reorderEnabled($ordering))
-                                    <x-save-order class="ml-2 ms-2"></x-save-order>
+                                    <x-save-order class="ms-2"></x-save-order>
                                 @endif
                             </div>
                         </th>
@@ -163,7 +163,7 @@ $localeService = $app->service(LocaleService::class);
                                         {{ $entity->title }}
                                     </a>
                                 </div>
-                                <div class="small text-muted">
+                                <div class="small text-muted fg-secondary">
                                     {{ $entity->alias }}
                                 </div>
                             </td>
@@ -179,7 +179,7 @@ $localeService = $app->service(LocaleService::class);
                             </td>
 
                             {{-- Ordering --}}
-                            <td class="text-end text-right">
+                            <td class="text-end">
                                 <x-order-control
                                     :enabled="$vm->reorderEnabled($ordering)"
                                     :row="$i"
@@ -190,7 +190,7 @@ $localeService = $app->service(LocaleService::class);
 
                             {{-- Delete --}}
                             <td class="text-center">
-                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                <button type="button" class="btn btn-sm btn-outline-secondary btn-outline theme-secondary"
                                     @click="grid.deleteItem('{{ $entity->id }}')"
                                     data-dos
                                 >
@@ -212,14 +212,14 @@ $localeService = $app->service(LocaleService::class);
                 <x-pagination :pagination="$pagination">
                     <x-slot name="end">
                         <x-pagination-jump :pagination="$pagination" />
-                        <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                        <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                     </x-slot>
                 </x-pagination>
             </div>
         @else
             <div class="grid-no-items card bg-light" style="padding: 125px 0;">
                 <div class="card-body text-center">
-                    <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                    <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                 </div>
             </div>
         @endif

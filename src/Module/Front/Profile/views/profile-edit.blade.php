@@ -45,7 +45,7 @@ use Windwalker\Form\Form;
         >
 
             <div class="row justify-content-center">
-                <div class="col-sm-8 col-md-6">
+                <div class="col-sm-8 sm:col-8 col-md-6 md:col-6">
                     <x-fieldset :form="$form" name="basic"
                         :title="$lang('unicorn.fieldset.basic')"
                         class="mb-4"
@@ -59,7 +59,7 @@ use Windwalker\Form\Form;
                     </x-fieldset>
 
                     <div class="my-4">
-                        <button class="btn btn-primary w-100">
+                        <button class="btn btn-primary btn-solid theme-primary w-100">
                             @lang('luna.profile.edit.button.save')
                         </button>
                     </div>

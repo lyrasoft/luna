@@ -61,7 +61,7 @@ $loginName = $luna->getLoginName();
 
         @if (count($items))
             {{-- RESPONSIVE TABLE DESC --}}
-            <p class="d-sm-block d-md-none">
+            <p class="d-sm-block sm:d-block d-md-none md:d-none">
                 @lang('unicorn.grid.responsive.table.desc')
             </p>
 
@@ -138,7 +138,7 @@ $superuser = $userService->isSuperUser($entity);
                             {{-- NAME --}}
                             <td class="searchable">
                                 <div class="d-flex align-items-center">
-                                    <div class="user-avatar-wrapper mr-2">
+                                    <div class="user-avatar-wrapper me-2">
                                         @if (method_exists($entity, 'getAvatar'))
                                             <img class="c-user-avatar rounded-circle me-2"
                                                 src="{{ $entity->avatar ?: $imgPlaceholder->avatar() }}"
@@ -158,7 +158,7 @@ $superuser = $userService->isSuperUser($entity);
                                             @endif
                                         </div>
 
-                                        <span class="small user-email text-muted">{{ $item->email }}</span>
+                                        <span class="small user-email text-muted fg-secondary">{{ $item->email }}</span>
                                     </div>
                                 </div>
                             </td>
@@ -209,7 +209,7 @@ $superuser = $userService->isSuperUser($entity);
 
                             <td class="text-center">
                                 <button
-                                    class="user-switch-button btn btn-outline-secondary btn-sm"
+                                    class="user-switch-button btn btn-outline-secondary btn-outline theme-secondary btn-sm"
                                     type="button"
                                     uni-user-switch-button="@json(['id' => $item->id, 'name' => $item->name])"
                                 >
@@ -221,7 +221,7 @@ $superuser = $userService->isSuperUser($entity);
                             <td class="text-center">
                                 <button type="button"
                                     @attr('disabled', $currentUser?->id === $entity->id)
-                                    class="waves-effect btn btn-default btn-outline-secondary btn-sm hasTooltip"
+                                    class="waves-effect btn btn-outline-secondary btn-outline theme-secondary btn-sm hasTooltip"
                                     @click="grid.deleteItem({{ $item->id }});"
                                     title="@lang('unicorn.toolbar.delete')">
                                     <span class="fa fa-trash"></span>
@@ -242,7 +242,7 @@ $superuser = $userService->isSuperUser($entity);
                 <x-pagination :pagination="$pagination">
                     <x-slot name="end">
                         <x-pagination-jump :pagination="$pagination" />
-                        <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto" />
+                        <x-pagination-stats :pagination="$pagination" class="ms-0 ms-md-auto md:ms-auto" />
                     </x-slot>
                 </x-pagination>
             </div>
@@ -250,7 +250,7 @@ $superuser = $userService->isSuperUser($entity);
         @else
             <div class="grid-no-items card bg-light" style="padding: 125px 0;">
                 <div class="card-body text-center">
-                    <h3 class="text-secondary">@lang('unicorn.grid.no.items')</h3>
+                    <h3 class="text-secondary fg-secondary">@lang('unicorn.grid.no.items')</h3>
                 </div>
             </div>
         @endif

@@ -27,13 +27,13 @@ use Windwalker\Core\Router\SystemUri;
 ?>
 
 <div class="row l-config-core">
-    <div class="col-lg-7">
+    <div class="col-lg-7 lg:col-7">
         <x-fieldset :form="$form" name="basic" title="Basic" is="card">
 
         </x-fieldset>
     </div>
 
-    <div class="col-lg-5">
+    <div class="col-lg-5 lg:col-5">
         @if (count(iterator_to_array($form->getFields('advanced'))))
             <x-fieldset :form="$form" name="advanced" title="Advanced" is="card">
 
