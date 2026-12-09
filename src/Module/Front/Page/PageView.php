@@ -80,6 +80,13 @@ class PageView implements ViewModelInterface
             }
 
             if (is_file($file)) {
+                // Files prefixed with `__` are partials, can only be included.
+                foreach (explode('/', Path::normalize($path)) as $segment) {
+                    if (str_starts_with($segment, '__')) {
+                        throw new RouteNotFoundException();
+                    }
+                }
+
                 if (str_starts_with(static::class, 'Lyrasoft\\')) {
                     $view->addPath(WINDWALKER_SOURCE . '/Module/Front/Page/views/');
                 }
