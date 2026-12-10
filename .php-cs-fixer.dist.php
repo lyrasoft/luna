@@ -20,7 +20,6 @@ $finder = Finder::create()
             __DIR__ . '/routes',
             __DIR__ . '/src',
             __DIR__ . '/tests',
-            __DIR__ . '/views',
         ]
     )
     ->exclude(
