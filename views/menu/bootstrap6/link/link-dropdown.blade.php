@@ -25,6 +25,8 @@ use Windwalker\Core\Language\LangService;
 use Windwalker\Core\Router\Navigator;
 use Windwalker\Core\Router\SystemUri;
 use Lyrasoft\Luna\Module\Admin\Menu\MenuListView;
+use Windwalker\DOM\HTMLElement;
+use Windwalker\Utilities\TypeCast;
 
 /**
  * @var $item MenuNodeInterface
