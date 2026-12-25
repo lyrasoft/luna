@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lyrasoft\Luna\Auth;
 
+use Lyrasoft\Luna\User\UserEntityInterface;
 use Lyrasoft\Luna\User\UserService;
 use Windwalker\Core\Auth\UserAuthAdapterInterface;
 
@@ -24,7 +25,7 @@ class LunaUserAuthAdapter implements UserAuthAdapterInterface
     }
 
     #[\Override]
-    public function getCurrent(): object
+    public function getCurrent(): ?UserEntityInterface
     {
         return $this->userService->getCurrentUser();
     }
@@ -39,5 +40,13 @@ class LunaUserAuthAdapter implements UserAuthAdapterInterface
     public function can(\UnitEnum|string $policy, mixed $user = null, ...$args): bool
     {
         return $this->userService->can($policy, $user, ...$args);
+    }
+
+    #[\Override]
+    public function setCurrent(?object $user): static
+    {
+        $this->userService->setCurrentUser($user);
+
+        return $this;
     }
 }
