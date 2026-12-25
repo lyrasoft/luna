@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use Unicorn\Enum\BasicState;
 use Windwalker\Core\Testing\Database\TestDatabaseFixtures;
 use Windwalker\Core\Testing\Traits\DatabaseTestTrait;
+use Windwalker\Database\Event\QueryStartEvent;
 
 /**
  * Runs TagService tag creation and tag-map logic against the real MySQL test DB.
@@ -38,6 +39,15 @@ class TagServiceTest extends TestCase
     private function createService(): TagService
     {
         return new TagService(self::$orm);
+    }
+
+    private function createTag(string $title = 'Test'): Tag
+    {
+        $tag = new Tag();
+        $tag->title = $title;
+        $tag->state = 1;
+
+        return self::$orm->mapper(Tag::class)->createOne($tag);
     }
 
     #[Test]
@@ -89,12 +99,15 @@ class TagServiceTest extends TestCase
     {
         $service = $this->createService();
         $mapper = self::$orm->mapper(TagMap::class);
+        $tag1 = $this->createTag('One');
+        $tag2 = $this->createTag('Two');
+        $tag3 = $this->createTag('Three');
 
-        iterator_to_array($service->flushTagMaps('article', 10, [1, 2]));
-        iterator_to_array($service->flushTagMaps('article', 10, [3]));
+        iterator_to_array($service->flushTagMaps('article', 10, [$tag1->id, $tag2->id]));
+        iterator_to_array($service->flushTagMaps('article', 10, [$tag3->id]));
 
-        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 10, 'tag_id' => 1]));
-        self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 10, 'tag_id' => 3]));
+        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 10, 'tag_id' => $tag1->id]));
+        self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 10, 'tag_id' => $tag3->id]));
     }
 
     #[Test]
@@ -102,17 +115,74 @@ class TagServiceTest extends TestCase
     {
         $service = $this->createService();
         $mapper = self::$orm->mapper(TagMap::class);
-        iterator_to_array($service->flushTagMaps('article', 10, [1, 2]));
-        iterator_to_array($service->flushTagMaps('article', 11, [1]));
+        $tag1 = $this->createTag('One');
+        $tag2 = $this->createTag('Two');
+        iterator_to_array($service->flushTagMaps('article', 10, [$tag1->id, $tag2->id]));
+        iterator_to_array($service->flushTagMaps('article', 11, [$tag1->id]));
 
         $service->clearMapsOfTarget('article', 10);
 
-        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 10, 'tag_id' => 2]));
-        self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 11, 'tag_id' => 1]));
+        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 10, 'tag_id' => $tag2->id]));
+        self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 11, 'tag_id' => $tag1->id]));
 
-        $service->clearMapsOfTag('article', 1);
+        $service->clearMapsOfTag('article', $tag1->id);
 
-        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 11, 'tag_id' => 1]));
+        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 11, 'tag_id' => $tag1->id]));
+    }
+
+    #[Test]
+    public function flushTagMapsSkipsTagsThatDoNotExist(): void
+    {
+        $service = $this->createService();
+        $tag = $this->createTag('Existing');
+
+        iterator_to_array(
+            $service->flushTagMaps('article', 30, [$tag->id, 999999])
+        );
+
+        $mapper = self::$orm->mapper(TagMap::class);
+        self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => $tag->id]));
+        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => 999999]));
+    }
+
+    #[Test]
+    public function flushTagMapsChecksIterableIdsInOneQueryAndClearsEmptyInput(): void
+    {
+        $service = $this->createService();
+        $first = $this->createTag('First');
+        $second = $this->createTag('Second');
+        $ids = (static function () use ($first, $second): \Generator {
+            yield 'same-key' => (string) $first->id;
+            yield 'same-key' => 999999;
+            yield 'same-key' => (string) $second->id;
+        })();
+        $tagReads = 0;
+        $table = self::$orm->getEntityMetadata(Tag::class)->getTableName();
+        $listener = static function (QueryStartEvent $event) use (&$tagReads, $table): void {
+            if (preg_match('/^\s*SELECT\b/i', $event->sql) && str_contains($event->sql, $table)) {
+                $tagReads++;
+            }
+        };
+        $db = self::$orm->getDb();
+        $db->on(QueryStartEvent::class, $listener);
+
+        try {
+            iterator_to_array($service->flushTagMaps('article', 30, $ids));
+            self::assertSame(1, $tagReads);
+
+            $mapper = self::$orm->mapper(TagMap::class);
+            self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => $first->id]));
+            self::assertNotNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => $second->id]));
+            self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => 999999]));
+
+            iterator_to_array($service->flushTagMaps('article', 30, []));
+            self::assertSame(1, $tagReads);
+        } finally {
+            $db->getEventDispatcher()->remove($listener);
+        }
+
+        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => $first->id]));
+        self::assertNull($mapper->findOne(['type' => 'article', 'target_id' => 30, 'tag_id' => $second->id]));
     }
 
     #[Test]

@@ -83,14 +83,35 @@ class TagService
      */
     public function flushTagMaps(string|\BackedEnum $type, mixed $targetId, iterable $tagIds): iterable
     {
+        $requestedTagIds = [];
+
+        foreach ($tagIds as $tagId) {
+            $requestedTagIds[] = (int) $tagId;
+        }
+
+        $existingTagIdSet = [];
+
+        if ($requestedTagIds !== []) {
+            $existingTagIds = $this->orm
+                ->findColumn(Tag::class, 'id', ['id' => $requestedTagIds])
+                ->dump();
+
+            // Keys lookups is faster than scanning the list by in_array().
+            $existingTagIdSet = array_fill_keys($existingTagIds, true);
+        }
+
         /** @var EntityMapper<TagMap> $tagMapMapper */
         $tagMapMapper = $this->orm->mapper(TagMap::class);
         $maps = [];
 
-        foreach ($tagIds as $tagId) {
+        foreach ($requestedTagIds as $tagId) {
+            if (!isset($existingTagIdSet[$tagId])) {
+                continue;
+            }
+
             $map = $tagMapMapper->createEntity();
             $map->type = $type;
-            $map->tagId = (int) $tagId;
+            $map->tagId = $tagId;
             $map->targetId = $targetId;
 
             $maps[] = $map;
