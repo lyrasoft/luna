@@ -27,6 +27,10 @@ class LunaUserAuthAdapter implements UserAuthAdapterInterface
     #[\Override]
     public function getCurrent(): ?UserEntityInterface
     {
+        if (!$this->isLogin()) {
+            return null;
+        }
+
         return $this->userService->getCurrentUser();
     }
 
